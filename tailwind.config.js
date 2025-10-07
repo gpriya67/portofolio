@@ -1,0 +1,31 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./src/**/*.{js,jsx,ts,tsx}",
+  ],
+  theme: {
+    extend: {
+       fontFamily: {
+        clash: ["'Clash Display'", "sans-serif"],
+      },
+      colors:{
+        primary:'#999999',
+        secondary:'#eb9c4c',
+         'present-green': '#00FF00', 
+      },
+ keyframes: {
+       
+        blink: {
+          '0%, 100%': { opacity: '1' }, 
+          '50%': { opacity: '0.1' }, 
+        }
+      },
+      animation: {
+       
+        blink: 'blink 1.5s ease-in-out infinite', 
+      },
+      
+    },
+  },
+  plugins: [],
+}
