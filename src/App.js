@@ -64,7 +64,7 @@ function App() {
             </p>
           </div>
           <div>
-            <button className="md:hidden flex gap-3 font-clash  text-white rounded-2xl px-2 py-2 bg-[#a49a80] text-nowrap bg-opacity-50 text-sm font-semibold border hover:bg-pink-600 hover:text-white">
+            <button className="md:hidden flex gap-3 font-clash  text-white rounded-2xl px-2 py-2 bg-[#a49a80] text-nowrap bg-opacity-50 text-sm font-semibold border hover:bg-pink-600 hover:text-white" onClick={handleChangeAcceture}>
               <IoIosColorPalette fontSize={20} className="text-secondary" />
             </button>
             <button className="hidden md:flex gap-3 text-white rounded-3xl font-clash px-4 py-2 bg-[#a49a80] text-nowrap bg-opacity-50 text-sm font-semibold border hover:bg-pink-600 hover:text-white" onClick={handleChangeAcceture}>
