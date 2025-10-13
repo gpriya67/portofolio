@@ -1,14 +1,13 @@
 import { FaEnvelope, FaPhoneAlt, FaMapMarkerAlt } from "react-icons/fa";
 import {
-  FaXTwitter,
-  FaFacebookF,
+ 
   FaInstagram,
   FaLinkedinIn,
 } from "react-icons/fa6";
 import { FiShare2 } from "react-icons/fi";
 import { FaGithubSquare } from "react-icons/fa";
 
-import React, { useRef } from "react";
+import  { useRef } from "react";
 import emailjs from "@emailjs/browser";
 import toast from "react-hot-toast";
 
