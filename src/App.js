@@ -13,6 +13,8 @@ import { Toaster } from "react-hot-toast";
 function App() {
   const [menuVisible, setMenuVisible] = useState(false);
   const [menuPosition, setMenuPosition] = useState({ x: 0, y: 0 });
+   const colors = ["#999999", "#eb9c4c", "#00FF00", "#007bff", "#ff0000"];
+  const [colorIndex, setColorIndex] = useState(0);
 
   useEffect(() => {
     const handleContextMenu = (e) => {
@@ -33,6 +35,14 @@ function App() {
       document.removeEventListener("click", handleClick);
     };
   }, []);
+
+
+  const handleChangeAcceture = () => {
+    const nextIndex = (colorIndex + 1) % colors.length;
+    setColorIndex(nextIndex);
+    document.documentElement.style.setProperty("--color-secondary", colors[nextIndex]);
+  };
+
 
   return (
     <BrowserRouter>
@@ -57,7 +67,7 @@ function App() {
             <button className="md:hidden flex gap-3 font-clash  text-white rounded-2xl px-2 py-2 bg-[#a49a80] text-nowrap bg-opacity-50 text-sm font-semibold border hover:bg-pink-600 hover:text-white">
               <IoIosColorPalette fontSize={20} className="text-secondary" />
             </button>
-            <button className="hidden md:flex gap-3 text-white rounded-3xl font-clash px-4 py-2 bg-[#a49a80] text-nowrap bg-opacity-50 text-sm font-semibold border hover:bg-pink-600 hover:text-white">
+            <button className="hidden md:flex gap-3 text-white rounded-3xl font-clash px-4 py-2 bg-[#a49a80] text-nowrap bg-opacity-50 text-sm font-semibold border hover:bg-pink-600 hover:text-white" onClick={handleChangeAcceture}>
               <IoIosColorPalette fontSize={22} className="text-secondary" />
               Change Acceture
             </button>

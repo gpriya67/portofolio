@@ -9,9 +9,12 @@ module.exports = {
         clash: ["'Clash Display'", "sans-serif"],
       },
       colors:{
+        /*   primary: "var(--color-primary, #999999)", */
         primary:'#999999',
-        secondary:'#eb9c4c',
-         'present-green': '#00FF00', 
+        /* secondary:'#eb9c4c',
+         'present-green': '#00FF00',  */
+
+         secondary:'var(--color-secondary,#eb9c4c)'
       },
  keyframes: {
        

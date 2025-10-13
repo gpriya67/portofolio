@@ -34,7 +34,7 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen  bg-opacity-70 bg-black px-5 py-5  text-white  mt-[3%]">
+    <div className="  w-full  bg-opacity-70 bg-black px-5 py-5  text-white  mt-[3%]">
       <div className="flex gap-5 text-primary mb-8 text-2xl font-clash font-bold">
         <h1 className="text-4xl font-bold mb-2 text-primary font-clash">
           Priya
@@ -49,9 +49,9 @@ const Contact = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
         <div className="bg-neutral-900 rounded-xl p-6 cursor-pointer shadow-lg flex items-start gap-4">
-          <FaMapMarkerAlt className="text-orange-400 text-2xl mt-1" />
+          <FaMapMarkerAlt className="text-secondary text-2xl mt-1" />
           <div>
-            <h3 className="text-lg text-primary font-clash font-bold">
+            <h3 className="text-lg text-secondary font-clash font-bold">
               I&apos;m Based In
             </h3>
             <p className="text-primary">
@@ -62,9 +62,9 @@ const Contact = () => {
 
         {/* Social */}
         <div className="bg-neutral-900 rounded-xl p-6 shadow-lg flex items-start gap-4">
-          <FiShare2 className="text-orange-400 text-2xl mt-1" />
+          <FiShare2 className="text-secondary text-2xl mt-1" />
           <div>
-            <h3 className="text-lg text-primary font-bold cursor-pointer font-clash flex items-center gap-2">
+            <h3 className="text-lg text-secondary font-bold cursor-pointer font-clash flex items-center gap-2">
               Social
             </h3>
             <div className="flex gap-4 mt-2 text-xl">
@@ -93,25 +93,23 @@ const Contact = () => {
 
         {/* Email */}
         <div className="bg-neutral-900 rounded-xl p-6 shadow-lg flex items-start gap-4 cursor-pointer">
-          <FaEnvelope className="text-orange-400 text-2xl mt-1" />
+          <FaEnvelope className="text-secondary text-2xl mt-1" />
           <div>
-            <h3 className="text-lg font-bold text-primary font-clash">
+            <h3 className="text-lg font-bold text-secondary font-clash">
               Email Me
             </h3>
-            <p className="text-orange-300 font-clash">
-              priyasangee37@gmail.com
-            </p>
+            <p className="text-primary font-clash">priyasangee37@gmail.com</p>
           </div>
         </div>
 
         {/* Phone */}
         <div className="bg-neutral-900 rounded-xl p-6 shadow-lg flex items-start cursor-pointer gap-4">
-          <FaPhoneAlt className="text-orange-400 text-2xl mt-1" />
+          <FaPhoneAlt className="text-secondary text-2xl mt-1" />
           <div>
-            <h3 className="text-lg font-bold text-primary font-clash">
+            <h3 className="text-lg font-bold text-secondary font-clash">
               Call Me
             </h3>
-            <p className="text-orange-300">+91 9500553660</p>
+            <p className="text-primary">+91 9500553660</p>
           </div>
         </div>
       </div>
