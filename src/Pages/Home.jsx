@@ -30,13 +30,22 @@ const Home = () => {
           <p className="flex gap-2 text-[30px] text-primary font-clash font-medium">
             a{" "}
             <span className="underline underline-offset-[8px] decoration-secondary">
-              <Typewriter
-                options={{
-                  strings: ["Frontend Developer", "Backend Developer"],
-                  autoStart: true,
-                  loop: true,
-                }}
-              />
+             <Typewriter
+  options={{
+    strings: [
+      "Full Stack Developer",
+      "React.js Developer",
+      "Frontend Developer",
+      "Backend Developer",
+      "MERN Stack Developer",
+     
+    ],
+    autoStart: true,
+    loop: true,
+    delay: 60,
+    deleteSpeed: 40,
+  }}
+/>
             </span>{" "}
             from TamilNadu.
           </p>
@@ -80,7 +89,7 @@ const Home = () => {
               </a>
             </div>
             <div className=" w-10 h-10  flex justify-center rounded-full bg-primary bg-opacity-20 cursor-pointer">
-              <a href="https://www.linkedin.com/feed/">
+              <a href="https://www.linkedin.com/in/priya-gangadhran-9b641b3b3/">
                 <FaLinkedin
                   fontSize={22}
                   className="  text-secondary items-center mt-2 "
@@ -88,7 +97,7 @@ const Home = () => {
               </a>
             </div>
             <div className=" w-10 h-10  flex justify-center rounded-full bg-primary bg-opacity-20 cursor-pointer">
-              <a href="https://github.com/">
+              <a href="https://github.com/gpriya67">
                 <FaGithubSquare
                   fontSize={22}
                   className="  text-secondary items-center mt-2 "
@@ -123,13 +132,22 @@ const Home = () => {
           <p className="flex gap-2 text-[30px] text-primary font-clash font-medium">
             a{" "}
             <span className="underline underline-offset-[8px] decoration-secondary">
-              <Typewriter
-                options={{
-                  strings: ["Frontend Developer", "Backend Developer"],
-                  autoStart: true,
-                  loop: true,
-                }}
-              />
+             <Typewriter
+  options={{
+    strings: [
+      "Full Stack Developer",
+      "React.js Developer",
+      "Frontend Developer",
+      "Backend Developer",
+      "MERN Stack Developer",
+     
+    ],
+    autoStart: true,
+    loop: true,
+    delay: 60,
+    deleteSpeed: 40,
+  }}
+/>
             </span>{" "}
           </p>
           <p className=" text-primary text-nowrap mt-2 font-clash">
@@ -146,13 +164,13 @@ const Home = () => {
             </a>
 
             <a
-              href="https://www.linkedin.com/feed/"
+              href="https://www.linkedin.com/in/priya-gangadhran-9b641b3b3/"
               className="w-12 h-12 flex justify-center items-center rounded-full bg-primary bg-opacity-20 shadow-md hover:scale-110 transition"
             >
               <FaLinkedin size={22} className="text-secondary" />
             </a>
             <a
-              href="https://github.com/"
+              href="https://github.com/gpriya67"
               className="w-12 h-12 flex justify-center items-center rounded-full bg-primary bg-opacity-20 shadow-md hover:scale-110 transition"
             >
               <FaGithubSquare size={22} className="text-secondary" />

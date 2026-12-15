@@ -1,224 +1,439 @@
+
 import React from "react";
 import { IoLocationOutline } from "react-icons/io5";
 import { IoMdPhonePortrait } from "react-icons/io";
 import { MdOutlineMail } from "react-icons/md";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
-const experiences = [
+const summaryTimeline = [
   {
-    company: "Azero Tech, Software company in Vellore,",
-    startDate: "2024-01-01",
-    endDate: null,
+    label: "Location",
+    value: "Tamil Nadu, India",
+    icon: <IoLocationOutline />,
+  },
+  {
+    label: "Phone",
+    value: "+91 9500553660",
+    icon: <IoMdPhonePortrait />,
+  },
+  {
+    label: "Email",
+    value: "priyagangadharan01@gmail.com",
+    icon: <MdOutlineMail />,
+  },
+];
+
+const skills = [
+  {
+    category: "Programming Language",
+    items: ["JavaScript"],
+  },
+  {
+    category: "Frontend Development",
+    items: [
+      "HTML5",
+      "CSS3",
+      "React.js",
+      "Redux",
+      "Redux Toolkit",
+      "Tailwind CSS",
+      "Responsive Web Design",
+    ],
+  },
+  {
+    category: "Backend Development",
+    items: ["Node.js", "Express.js"],
+  },
+  {
+    category: "Database",
+    items: ["MongoDB"],
+  },
+  {
+    category: "API & Authentication",
+    items: [
+      "REST API",
+      "JWT Authentication",
+      "bcrypt Password Hashing",
+      "CRUD Operations",
+    ],
+  },
+  {
+    category: "Tools",
+    items: ["Git", "GitHub", "VS Code", "Postman"],
+  },
+];
+
+const training = [
+  {
+    title: "Full Stack Developer Training",
+    organization: "Error Makes Clever Academy",
+    duration: "08 Nov 2026 - 31 Dec 2026",
+    status: "Currently Pursuing",
     duties: [
-      "Developed and optimized responsive web interfaces using React.js and Tailwind CSS, ensuring seamless user experiences across devices.",
-      "Integrated RESTful APIs and efficiently managed asynchronous data fetching using Axios and React Query.",
-      "Enhanced application performance by implementing lazy loading, code-splitting, and state optimization with React hooks.",
-      "Collaborated closely with backend teams to align API structures with frontend data needs, improving development speed and data accuracy",
-      "Built reusable UI components and established a design system for consistency and scalability",
-      "Implemented form validation and error handling using Formik and Yup, improving usability and data integrity",
+      "Learning frontend development using HTML, CSS, JavaScript, React.js, Redux, and Tailwind CSS.",
+      "Gaining practical knowledge of backend development using Node.js, Express.js, and MongoDB.",
+      "Practicing REST API integration, CRUD operations, authentication, and database management.",
     ],
   },
 ];
 
-const getDuration = (start, end) => {
-  const startDate = new Date(start);
-  const endDate = end ? new Date(end) : new Date();
-  let diffTime = Math.abs(endDate - startDate);
-  let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  const years = Math.floor(diffDays / 365);
-  const remainingDays = diffDays % 365;
-  const months = Math.floor(remainingDays / 30.4375);
-  const parts = [];
-  if (years > 0) parts.push(`${years} yr`);
-  if (months > 0) parts.push(`${months} mo`);
-  return parts.join(" ").trim();
-};
+const projects = [
+  {
+    title: "FoodWise - Smart PG Management and Food Waste Reduction System",
+    technologies:
+      "React.js, Tailwind CSS, Node.js, Express.js, MongoDB, JWT",
+    live: "https://foodwise-6kp7-qnf9zdli0-priya-7168.vercel.app/",
+    github: "https://github.com/gpriya67",
+    duties: [
+      "Developed a responsive full-stack PG management application with separate Admin and Student roles.",
+      "Implemented meal management, advance booking, cancellation, and student management features to reduce food waste.",
+      "Built REST APIs using Node.js, Express.js, and MongoDB with JWT authentication and role-based access.",
+    ],
+  },
+];
 
-const formatDateRange = (start, end) => {
-  const startYear = start.slice(0, 4);
-  const endText = end ? end.slice(0, 4) : "Present";
-  return `${startYear} - ${endText}`;
-};
+const courses = [
+  "Database Management Systems",
+  "Data Structures & Algorithms",
+  "Operating Systems",
+  "Computer Networks",
+  "Web Development",
+];
 
-// --- COMPONENT ---
 const Resume = () => {
-  const summaryTimeline = [
-    {
-      label: "Location",
-      value: "Vellore,TamilNadu",
-      icon: <IoLocationOutline />,
-    },
-    { label: "Phone", value: "+91 9500553660", icon: <IoMdPhonePortrait /> },
-    {
-      label: "Email",
-      value: "priyasangee37@gmail.com",
-      icon: <MdOutlineMail />,
-    },
-    /*  { label: "Education", value: "B.TECH - Computer Science (2019 - 2023)" }, */
-  ];
-
-  const course = [
-    { id: 1, course: "Data Structures & Algorithms" },
-    { id: 2, course: "Database Management Systems" },
-    { id: 3, course: "Data Structures & Algorithms" },
-    { id: 4, course: "Operating Systems" },
-    { id: 5, course: "Computer Networks" },
-    { id: 6, course: "Web Development" },
-  ];
-
   return (
-    <div className="">
-      <main className="max-w-6xl mx-auto px-5 py-5 bg-opacity-70 bg-black  mt-[3%]">
-        <h1 className="text-2xl md:text-4xl text-nowrap font-bold text-primary  font-clashmb-8 pb-4">
+    <div className="w-full min-h-screen">
+
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 bg-black/70 mt-6 md:mt-[3%] rounded-xl">
+
+        {/* PAGE HEADING */}
+
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary font-clash mb-8 pb-4">
           CHECK MY RESUME
         </h1>
 
-        <div className="flex flex-col md:flex-row gap-10">
-          <div className="md:w-2/3 space-y-10">
+        {/* MAIN CONTENT */}
+
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
+
+          {/* LEFT COLUMN */}
+
+          <div className="w-full lg:w-3/5 space-y-10">
+
+            {/* SUMMARY */}
+
             <section>
-              <h2 className="section-title text-2xl text-primary font-clash font-bold mb-4">
+
+              <h2 className="section-title text-2xl text-primary font-clash font-bold mb-5">
                 Summary
               </h2>
-              <div className="relative border-l-2 border-gray-700 pl-6 space-y-6">
-                <div>
-                  <span className="absolute -left-3 top-0 w-5 h-5  bg-secondary rounded-full"></span>
-                  <h4 className=" section-title text-2xl text-secondary mb-4">
+
+              <div className="relative border-l-2 border-gray-700 pl-5 sm:pl-6 space-y-5">
+
+                <div className="relative">
+
+                  <span className="absolute -left-[30px] sm:-left-[34px] top-0 w-5 h-5 bg-secondary rounded-full"></span>
+
+                  <h4 className="section-title text-2xl text-secondary mb-3">
                     Priya
                   </h4>
+
                 </div>
-                <p className=" text-primary font-clash font-medium">
-                  Innovative and results-driven FrontEnd Developer with
-                  expertise in javascript,react.js. Skilled in designing and
-                  developing scalable, high-performance frontEnd solutions,
-                  ensuring secure and efficient API development. Passionate
-                  about full-stack development, pipelines, and software
-                  engineering best practices. Committed to building robust,
-                  maintainable, and impactful solutions.
+
+                <p className="text-primary font-clash font-medium leading-relaxed text-sm sm:text-base">
+                  Entry-Level Full Stack Developer and B.Sc. Computer Science
+                  graduate with practical experience in building responsive
+                  web applications using React.js, JavaScript, HTML, CSS,
+                  and Tailwind CSS. Familiar with backend development using
+                  Node.js, Express.js, MongoDB, REST APIs, and JWT
+                  authentication. Passionate about developing user-friendly
+                  applications, solving problems, and continuously improving
+                  technical skills.
                 </p>
-                {summaryTimeline.map((item, index) => (
-                  <div key={index} className=" leading-none ">
-                    <p className="text-gray-300 flex gap-2">
-                      <span className="font-semibold font-clash text-secondary">
+
+                {/* CONTACT DETAILS */}
+
+                <div className="space-y-4 pt-2">
+
+                  {summaryTimeline.map((item, index) => (
+                    <div
+                      key={index}
+                      className="flex items-start gap-3 text-gray-300"
+                    >
+                      <span className="text-secondary text-lg mt-0.5">
                         {item.icon}
                       </span>
-                      {item.value}
-                    </p>
-                  </div>
-                ))}
-              </div>
 
-              <h4 className=" section-title text-2xl text-primary font-bold font-clash mb-4 mt-3">
-                Education
-              </h4>
-              <div className="relative border-l-2 border-gray-700 pl-6 space-y-6 ">
-                <div>
-                  <span className="absolute -left-3 top-0 w-5 h-5  bg-secondary rounded-full"></span>
-                </div>
-                <p className=" text-secondary font-clash text-2xl font-bold">
-                  B.Sc.Computer Science
-                </p>
-                <span className="text-secondary">2021 - 2024</span>
-                <p className=" text-primary font-clash font-medium">
-                  {" "}
-                  M.M.E.S WOMEN’S ARTS AND SCIENCE COLLEGE, MELVISHARAM
-                </p>
-                <p className=" text-primary font-clash font-medium">
-                  Relevant Coursework:
-                </p>
-                <div className=" text-primary text-[12px] font-clash font-medium  flex flex-wrap gap-5 mt-3 mb-3 ">
-                  {course.map((cor, i) => (
-                    <div key={i} className="  ">
-                      <span className="px-1 py-1 rounded-3xl bg-primary  bg-opacity-10  ">
-                        {cor.course}
-                      </span>
+                      <div className="min-w-0">
+                        <span className="text-primary font-clash text-sm sm:text-base break-words">
+                          {item.value}
+                        </span>
+                      </div>
                     </div>
                   ))}
+
                 </div>
-              </div>
-              <div className="relative border-l-2 border-gray-700 pl-6 space-y-6 ">
-                <div>
-                  <span className="absolute -left-3 top-0 w-5 h-5  bg-secondary rounded-full"></span>
-                </div>
-                <p className=" text-secondary font-clash text-2xl font-bold">
-                  Higher Secondary (HSC)
-                </p>
-                {/*  <span className="text-secondary">2019 - 2020</span> */}
-                <p className=" text-primary  font-clash font-medium">
-                  Sri Ramakrishna BHEL higher secondary
-                </p>
-                <span className=" text-primary font-clash font-medium">
-                  Score:79%
-                </span>
+
               </div>
 
-              <div className="relative border-l-2 border-gray-700 pl-6 space-y-6 ">
-                <div>
-                  <span className="absolute -left-3 top-0 w-5 h-5  bg-secondary rounded-full"></span>
-                </div>
-                <p className=" text-secondary text-2xl font-clash font-bold">
-                  Academic Projects
-                </p>
-                <span className="text-secondary text-2xl font-clash font-bold ">
-                  Movie Recommender System
-                </span>
-                <p className=" text-primary font-medium font-clash">
-                  Designed the interface to include input options for user
-                  preferences such as genre, ratings, actors, etc. 🎬
-                </p>
-                <p className=" text-primary font-medium font-clash">
-                  Implemented functionality to capture user input and trigger
-                  the recommendation process. 🖱️
-                </p>
-                <p className=" text-primary font-medium font-clash">
-                  Ensured the interface is intuitive and user-friendly for
-                  seamless interaction. 💻
-                </p>
-                <p className=" text-primary font-medium font-clash">
-                  Utilized the Fuzzy C-Means clustering algorithm to group
-                  movies based on their attributes. 🎥
-                </p>
-              </div>
             </section>
-          </div>
 
-          <div className="md:w-2/3 space-y-10">
+            {/* EDUCATION */}
+
             <section>
-              <h2 className="section-title text-2xl text-primary mb-4 font-clash font-bold">
-                Professional Experience
+
+              <h2 className="section-title text-2xl text-primary font-clash font-bold mb-5">
+                Education
               </h2>
 
-              <div className="relative border-l-2 border-gray-700 pl-6 space-y-8">
-                <div className="flex gap-3">
-                  <span className="absolute -left-3 top-0 w-5 h-5  bg-secondary rounded-full"></span>
+              {/* DEGREE */}
 
-                  <h2 className="section-title font-clash text-2xl text-secondary mb-4 flex ">
-                    Developer
+              <div className="relative border-l-2 border-gray-700 pl-5 sm:pl-6 space-y-4">
+
+                <span className="absolute -left-[11px] top-0 w-5 h-5 bg-secondary rounded-full"></span>
+
+                <p className="text-secondary font-clash text-xl sm:text-2xl font-bold">
+                  B.Sc. Computer Science
+                </p>
+
+                <span className="text-secondary text-sm font-medium">
+                  Graduated: 2023
+                </span>
+
+                <p className="text-primary font-clash font-medium leading-relaxed">
+                  Thiruvalluvar University - MMES Women's Arts and Science
+                  College
+                </p>
+
+                <p className="text-primary font-clash font-medium">
+                  Score: 80/100
+                </p>
+
+                <p className="text-primary font-clash font-medium pt-2">
+                  Relevant Coursework:
+                </p>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+
+                  {courses.map((course, index) => (
                     <span
-                      className="w-3 h-3 bg-green-500 rounded-full ml-3 mt-4 animate-blink"
-                      title="Currently Active"
-                    ></span>
-                  </h2>
+                      key={index}
+                      className="px-3 py-2 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-clash"
+                    >
+                      {course}
+                    </span>
+                  ))}
+
                 </div>
-                {experiences.map((exp, index) => (
-                  <div key={index} className="relative">
-                    <div className="text-sm font-semibold font-clash text-secondary flex justify-between items-center">
-                      <span>{formatDateRange(exp.startDate, exp.endDate)}</span>
-                      <span className="text-sm font-normal text-gray-400">
-                        ({getDuration(exp.startDate, exp.endDate)})
+
+              </div>
+
+            </section>
+
+            {/* TRAINING */}
+
+            <section>
+
+              <h2 className="section-title text-2xl text-primary font-clash font-bold mb-5">
+                Professional Training
+              </h2>
+
+              <div className="relative border-l-2 border-gray-700 pl-5 sm:pl-6 space-y-5">
+
+                <span className="absolute -left-[11px] top-0 w-5 h-5 bg-secondary rounded-full"></span>
+
+                {training.map((item, index) => (
+                  <div key={index} className="space-y-3">
+
+                    <h3 className="text-secondary text-xl font-clash font-bold">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-primary font-medium font-clash">
+                      {item.organization}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 items-center">
+
+                      <span className="text-secondary text-sm">
+                        {item.duration}
                       </span>
+
+                      <span className="px-3 py-1 rounded-full text-xs bg-green-500/10 text-green-400">
+                        {item.status}
+                      </span>
+
                     </div>
-                    <p className="text-gray-400 italic mb-2">{exp.company}</p>
-                    <ul className="list-disc list-inside space-y-2 text-gray-300">
-                      {exp.duties.map((duty, i) => (
+
+                    <ul className="list-disc list-outside ml-4 space-y-3 text-gray-300 text-sm sm:text-base leading-relaxed">
+
+                      {item.duties.map((duty, i) => (
                         <li key={i}>{duty}</li>
                       ))}
+
                     </ul>
+
                   </div>
                 ))}
+
               </div>
+
             </section>
+
           </div>
+
+          {/* RIGHT COLUMN */}
+
+          <div className="w-full lg:w-2/5 space-y-10">
+
+            {/* TECHNICAL SKILLS */}
+
+            <section>
+
+              <h2 className="section-title text-2xl text-primary font-clash font-bold mb-5">
+                Technical Skills
+              </h2>
+
+              <div className="relative border-l-2 border-gray-700 pl-5 sm:pl-6 space-y-6">
+
+                <span className="absolute -left-[11px] top-0 w-5 h-5 bg-secondary rounded-full"></span>
+
+                {skills.map((skill, index) => (
+                  <div key={index} className="space-y-3">
+
+                    <h3 className="text-secondary text-lg font-clash font-semibold">
+                      {skill.category}
+                    </h3>
+
+                    <div className="flex flex-wrap gap-2">
+
+                      {skill.items.map((item, i) => (
+                        <span
+                          key={i}
+                          className="px-3 py-2 rounded-lg bg-white/10 border border-white/10 text-primary text-xs sm:text-sm font-clash hover:border-secondary hover:text-secondary transition-all duration-300"
+                        >
+                          {item}
+                        </span>
+                      ))}
+
+                    </div>
+
+                  </div>
+                ))}
+
+              </div>
+
+            </section>
+
+            {/* PROJECTS */}
+
+            <section>
+
+              <h2 className="section-title text-2xl text-primary font-clash font-bold mb-5">
+                Projects
+              </h2>
+
+              <div className="relative border-l-2 border-gray-700 pl-5 sm:pl-6 space-y-6">
+
+                <span className="absolute -left-[11px] top-0 w-5 h-5 bg-secondary rounded-full"></span>
+
+                {projects.map((project, index) => (
+                  <div key={index} className="space-y-4">
+
+                    <h3 className="text-secondary text-xl font-clash font-bold leading-snug">
+                      {project.title}
+                    </h3>
+
+                    <div>
+                      <p className="text-primary text-sm font-semibold mb-2">
+                        Technologies Used:
+                      </p>
+
+                      <p className="text-gray-300 text-sm leading-relaxed">
+                        {project.technologies}
+                      </p>
+                    </div>
+
+                    {/* PROJECT LINKS */}
+
+                    <div className="flex flex-wrap gap-4">
+
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-secondary text-sm hover:text-orange-300 transition-colors"
+                      >
+                        Live Project
+                        <FaExternalLinkAlt size={11} />
+                      </a>
+
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2 text-secondary text-sm hover:text-orange-300 transition-colors"
+                      >
+                        GitHub
+                        <FaGithub size={15} />
+                      </a>
+
+                    </div>
+
+                    {/* PROJECT DESCRIPTION */}
+
+                    <ul className="list-disc list-outside ml-4 space-y-3 text-gray-300 text-sm sm:text-base leading-relaxed">
+
+                      {project.duties.map((duty, i) => (
+                        <li key={i}>{duty}</li>
+                      ))}
+
+                    </ul>
+
+                  </div>
+                ))}
+
+              </div>
+
+            </section>
+
+            {/* CORE SKILLS */}
+
+            <section>
+
+              <h2 className="section-title text-2xl text-primary font-clash font-bold mb-5">
+                Core Strengths
+              </h2>
+
+              <div className="flex flex-wrap gap-2">
+
+                {[
+                  "Problem-solving",
+                  "Debugging",
+                  "Communication",
+                  "Team Collaboration",
+                  "Adaptability",
+                  "Quick Learning",
+                  "Reusable Components",
+                ].map((item, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-2 rounded-full bg-white/10 text-primary text-xs sm:text-sm border border-white/10 hover:border-secondary transition-all"
+                  >
+                    {item}
+                  </span>
+                ))}
+
+              </div>
+
+            </section>
+
+          </div>
+
         </div>
+
       </main>
+
     </div>
   );
 };
